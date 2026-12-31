@@ -1,0 +1,437 @@
+/* =========================================================
+   RASOI GHAR — Indian Tadka Cinematic Preloader Styles
+   Uses brand tokens:
+   Midnight Green #172B25 | Sage #A5B99C | Light Sage #E8EEE5
+   Warm Ivory #F5F0E6 | Charcoal #252925 | Saffron Gold #D2A34A
+   ========================================================= */
+
+.rg-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse 72% 62% at 50% 44%,
+      #213c34 0%,
+      #172b25 52%,
+      #0c1814 100%
+    );
+  color: #f5f0e6;
+  padding: 1.5rem;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Whisper-quiet brass grain texture matching .rg-grain */
+.rg-preloader-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(210, 163, 74, 0.06) 1px, transparent 0);
+  background-size: 26px 26px;
+  opacity: 0.75;
+}
+
+/* Subtle dark frame vignette for cinema depth */
+.rg-preloader-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    transparent 34%,
+    rgba(6, 13, 11, 0.62) 100%
+  );
+}
+
+/* Warm ambient hearth glow behind the kadai */
+.rg-hearth-glow {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: clamp(260px, 42vw, 480px);
+  height: clamp(260px, 42vw, 480px);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(210, 163, 74, 0.24) 0%,
+    rgba(196, 128, 42, 0.1) 36%,
+    rgba(23, 43, 37, 0) 70%
+  );
+  filter: blur(18px);
+  animation: rgGlowBreath 3.8s ease-in-out infinite;
+}
+
+@keyframes rgGlowBreath {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.07);
+    opacity: 1;
+  }
+}
+
+/* Centerpiece stage keeping proportions crisp across viewports */
+.rg-preloader-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+}
+
+.rg-kadai-frame {
+  position: relative;
+  width: clamp(240px, 60vw, 340px);
+  aspect-ratio: 340 / 260;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Subtle stove flame glow beneath the kadai base */
+.rg-burner-flame {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(238, 178, 72, 0.78) 0%,
+    rgba(210, 120, 38, 0.42) 48%,
+    rgba(210, 120, 38, 0) 78%
+  );
+  filter: blur(6px);
+  animation: rgFlameFlicker 1.9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes rgFlameFlicker {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(0.94) scaleY(0.92);
+    opacity: 0.72;
+  }
+  30% {
+    transform: translateX(-50%) scaleX(1.05) scaleY(1.1);
+    opacity: 0.95;
+  }
+  65% {
+    transform: translateX(-50%) scaleX(0.98) scaleY(1.02);
+    opacity: 0.82;
+  }
+}
+
+/* Soft curved ground shadow */
+.rg-kadai-shadow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 16px;
+  border-radius: 9999px;
+  background: rgba(5, 11, 9, 0.68);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Rising organic steam plumes */
+.rg-steam-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rg-steam-plume {
+  position: absolute;
+  bottom: 48%;
+  left: 50%;
+  width: 56px;
+  height: 120px;
+  border-radius: 50% 44% 55% 42%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(245, 240, 230, 0.24) 0%,
+    rgba(232, 238, 229, 0.1) 46%,
+    rgba(245, 240, 230, 0) 76%
+  );
+  filter: blur(11px);
+  opacity: 0;
+  transform-origin: center bottom;
+}
+
+.rg-steam-1 {
+  margin-left: -46px;
+  animation: rgSteamRiseLeft 3.4s ease-out infinite;
+  animation-delay: 0.2s;
+}
+.rg-steam-2 {
+  margin-left: -10px;
+  width: 68px;
+  height: 138px;
+  animation: rgSteamRiseCenter 3.8s ease-out infinite;
+  animation-delay: 0.9s;
+}
+.rg-steam-3 {
+  margin-left: 26px;
+  animation: rgSteamRiseRight 3.2s ease-out infinite;
+  animation-delay: 1.6s;
+}
+.rg-steam-4 {
+  margin-left: -28px;
+  width: 48px;
+  height: 105px;
+  animation: rgSteamRiseCenter 3.1s ease-out infinite;
+  animation-delay: 2.2s;
+}
+
+@keyframes rgSteamRiseLeft {
+  0% {
+    opacity: 0;
+    transform: translate(0, 12px) scale(0.55, 0.65) rotate(-6deg);
+  }
+  28% {
+    opacity: 0.65;
+  }
+  65% {
+    opacity: 0.35;
+    transform: translate(-18px, -46px) scale(1.05, 1.12) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-30px, -96px) scale(1.42, 1.35) rotate(-4deg);
+  }
+}
+
+@keyframes rgSteamRiseCenter {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.58, 0.68);
+  }
+  30% {
+    opacity: 0.72;
+  }
+  65% {
+    opacity: 0.38;
+    transform: translate(10px, -54px) scale(1.12, 1.18) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-8px, -112px) scale(1.5, 1.4) rotate(6deg);
+  }
+}
+
+@keyframes rgSteamRiseRight {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px) scale(0.52, 0.62) rotate(6deg);
+  }
+  28% {
+    opacity: 0.6;
+  }
+  68% {
+    opacity: 0.3;
+    transform: translate(20px, -48px) scale(1.08, 1.12) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(32px, -94px) scale(1.38, 1.32) rotate(4deg);
+  }
+}
+
+/* Organic spatula stirring motion (pivoted above kadai center) */
+.rg-spatula-pivot {
+  transform-box: view-box;
+  transform-origin: 214px 48px;
+  animation: rgSpatulaStir 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes rgSpatulaStir {
+  0% {
+    transform: translate(0px, 0px) rotate(-14deg);
+  }
+  25% {
+    transform: translate(-18px, 4px) rotate(-4deg);
+  }
+  50% {
+    transform: translate(-4px, -2px) rotate(5deg);
+  }
+  75% {
+    transform: translate(14px, 4px) rotate(-5deg);
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(-14deg);
+  }
+}
+
+/* Simmering tadka bubbles */
+.rg-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.rg-bubble-1 {
+  animation: rgBubblePop 1.9s ease-in-out infinite 0.1s;
+}
+.rg-bubble-2 {
+  animation: rgBubblePop 2.2s ease-in-out infinite 0.6s;
+}
+.rg-bubble-3 {
+  animation: rgBubblePop 1.7s ease-in-out infinite 1.05s;
+}
+.rg-bubble-4 {
+  animation: rgBubblePop 2.4s ease-in-out infinite 0.35s;
+}
+.rg-bubble-5 {
+  animation: rgBubblePop 2.0s ease-in-out infinite 1.45s;
+}
+.rg-bubble-6 {
+  animation: rgBubblePop 1.8s ease-in-out infinite 0.85s;
+}
+
+@keyframes rgBubblePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(2px);
+  }
+  35% {
+    opacity: 0.92;
+    transform: scale(1) translateY(0);
+  }
+  75% {
+    opacity: 0.72;
+    transform: scale(1.18) translateY(-1.5px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45) translateY(-3px);
+  }
+}
+
+/* Gentle swirling spice / mustard seed motion */
+.rg-swirl-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rgSpiceDrift 5.4s ease-in-out infinite;
+}
+
+@keyframes rgSpiceDrift {
+  0%,
+  100% {
+    transform: translateX(-4px) scaleX(0.98);
+  }
+  50% {
+    transform: translateX(5px) scaleX(1.02);
+  }
+}
+
+/* Subtle surface ripple ring */
+.rg-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rgRipplePulse 2.8s ease-out infinite;
+}
+.rg-ripple-2 {
+  animation-delay: 1.4s;
+}
+
+@keyframes rgRipplePulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* Floating saffron aroma motes */
+.rg-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #d2a34a;
+  box-shadow: 0 0 8px rgba(210, 163, 74, 0.75);
+  pointer-events: none;
+  opacity: 0;
+  animation: rgMoteFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes rgMoteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-76px) scale(0.9);
+  }
+}
+
+/* Refined shimmering gold hairline on progress fill */
+.rg-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #b18432 0%, #d2a34a 55%, #f0d391 100%);
+  box-shadow: 0 0 12px rgba(210, 163, 74, 0.5);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle brand sheen */
+.rg-brand-wordmark {
+  background: linear-gradient(180deg, #fdfaf3 0%, #f5f0e6 58%, #e5c989 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accessibility: honor reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .rg-hearth-glow,
+  .rg-burner-flame,
+  .rg-steam-plume,
+  .rg-spatula-pivot,
+  .rg-bubble,
+  .rg-swirl-layer,
+  .rg-ripple,
+  .rg-mote {
+    animation: none !important;
+  }
+
+  .rg-steam-plume {
+    opacity: 0.22;
+  }
+
+  .rg-bubble {
+    opacity: 0.5;
+  }
+
+  .rg-progress-fill {
+    transition: none;
+  }
+}
